@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Hassan!</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-image: url('https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); /* Istanbul skyline background */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 3em;
+            margin-top: 50px;
+            position: relative;
+            animation: fireworks 2s infinite;
+        }
+        @keyframes fireworks {
+            0% { text-shadow: 0 0 5px #ff0000; }
+            25% { text-shadow: 0 0 10px #00ff00, 0 0 20px #0000ff; }
+            50% { text-shadow: 0 0 15px #ffff00, 0 0 30px #ff00ff; }
+            75% { text-shadow: 0 0 10px #00ffff, 0 0 20px #ff0000; }
+            100% { text-shadow: 0 0 5px #ffffff; }
+        }
+        .boxes {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 50px 0;
+        }
+        .box {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(255, 0, 100, 0.8);
+            border-radius: 50%;
+            margin: 10px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            transition: transform 0.3s;
+            position: relative;
+            opacity: 0;
+            visibility: hidden;
+        }
+        .box.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .box:hover {
+            transform: scale(1.1);
+        }
+        .click-text {
+            font-size: 0.5em; /* Made smaller */
+            color: white;
+            margin-top: 5px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        .message-bubble {
+            position: absolute;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.7em; /* Made smaller for the lines under */
+            max-width: 180px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+            z-index: 10;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            word-wrap: break-word;
+        }
+        .message-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 8px solid rgba(255, 255, 255, 0.95);
+        }
+        .box.revealed .message-bubble {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(10px);
+        }
+        .prompt {
+            font-size: 1.2em;
+            margin: 20px 0;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .prompt.visible {
+            opacity: 1;
+        }
+        .secret {
+            font-size: 2em;
+            margin-top: 30px;
+            display: none;
+            animation: fadeIn 2s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .quotes {
+            margin-top: 50px;
+            display: none; /* Hide quotes initially */
+        }
+        .quotes.visible {
+            display: block;
+        }
+        .quote {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            margin: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: inline-block;
+            transition: background-color 0.3s;
+            position: relative;
+        }
+        .quote:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        .quote.revealed .message-bubble {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(10px);
+        }
+        .quote .message-bubble {
+            top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Happy Birthday Hassan jaani! 🎉</h1>
+        <p class="prompt visible" id="prompt">Click here to start your surprise!</p>
+        <div class="boxes">
+            <div class="box visible" id="box1" onclick="revealMessage(1)">
+                ❤️
+                <div class="click-text">Click here</div>
+                <div class="message-bubble" id="msg1"></div>
+            </div>
+            <div class="box" id="box2" onclick="revealMessage(2)">
+                💖
+                <div class="click-text">Now click here</div>
+                <div class="message-bubble" id="msg2"></div>
+            </div>
+            <div class="box" id="box3" onclick="revealMessage(3)">
+                💕
+                <div class="click-text">Now click here</div>
+                <div class="message-bubble" id="msg3"></div>
+            </div>
+            <div class="box" id="box4" onclick="revealMessage(4)">
+                💗
+                <div class="click-text">Now click here</div>
+                <div class="message-bubble" id="msg4"></div>
+            </div>
+            <div class="box" id="box5" onclick="revealMessage(5)">
+                💘
+                <div class="click-text">Now click here</div>
+                <div class="message-bubble" id="msg5"></div>
+            </div>
+        </div>
+        <div class="secret" id="secretMessage">Somi loves u the most! 💕</div>
+        <div class="quotes" id="quotesSection">
+            <p>Now, tap the quotes below for extra love:</p>
+            <div class="quote" onclick="revealQuote(1)">
+                Quote 1
+                <div class="message-bubble" id="quoteMsg1"></div>
+            </div>
+            <div class="quote" onclick="revealQuote(2)">
+                Quote 2
+                <div class="message-bubble" id="quoteMsg2"></div>
+            </div>
+            <div class="quote" onclick="revealQuote(3)">
+                Quote 3
+                <div class="message-bubble" id="quoteMsg3"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        const messages = [
+            "Every moment with you is a treasure I hold dear. Happy Birthday, my love!",
+            "You make my world brighter, even from afar. I can't wait to celebrate with you soon!",
+            "Your smile lights up my day, no matter the distance. You're my everything!",
+            "Wishing you a day filled with joy, just like the joy you bring to my life.",
+            "Here's to many more adventures together. I love you endlessly!"
+        ];
+        const quotes = [
+            "Tum mere dil ki dhadkan ho, Tum mere jaan ki jaan ho. Har lamha tumhara hi hai, Yeh zindagi tumhari hi hai. – Love Shayri",
+            "Mohabbat ki raahon mein, Tum ho mera saathi. Har muskurahat mein, Tum ho mera saathi. – Love Shayri",
+            "Tumse pyar karne ki siyahat, Kabhi na khatam ho. Tum mere ho, aur main tumhari, Yeh ehsaas kabhi na khatam ho. – Love Shayri"
+        ];
+
+        function revealMessage(index) {
+            if (clickCount < 5 && index === clickCount + 1) {
+                const box = document.getElementById('box' + index);
+                const msg = document.getElementById('msg' + index);
+                msg.textContent = messages[clickCount];
+                box.classList.add('revealed');
+                document.getElementById('prompt').classList.remove('visible');
+                clickCount++;
+                if (clickCount < 5) {
+                    setTimeout(() => {
+                        box.classList.remove('revealed');
+                        document.getElementById('box' + (clickCount + 1)).classList.add('visible');
+                        document.getElementById('prompt').textContent = 'Now click the next heart!';
+                        document.getElementById('prompt').classList.add('visible');
+                    }, 3000);
+                } else {
+                    setTimeout(() => {
+                        box.classList.remove('revealed');
+                        document.getElementById('secretMessage').style.display = 'block';
+                        setTimeout(() => {
+                            document.getElementById('quotesSection').classList.add('visible');
+                        }, 2000);
+                    }, 3000);
+                }
+            }
+        }
+
+        function revealQuote(index) {
+            const quote = document.querySelectorAll('.quote')[index - 1]; // Fixed selector to use querySelectorAll for accurate indexing
+            const msg = document.getElementById('quoteMsg' + index);
+            msg.textContent = quotes[index - 1];
+            quote.classList.add('revealed');
+            setTimeout(() => {
+                quote.classList.remove('revealed');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
